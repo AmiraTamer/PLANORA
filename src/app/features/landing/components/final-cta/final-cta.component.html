@@ -1,0 +1,11 @@
+<section class="bg-band px-4 py-16 md:py-20" aria-labelledby="cta-title">
+  <div class="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
+    <app-section-heading eyebrow="" [title]="title" subtitle="cta.subtitle" [inverted]="true" headingId="cta-title" />
+    <div class="pt-4">
+      <a [routerLink]="registerRoute" class="btn btn-primary btn-lg">
+        <span data-i18n>{{ 'cta.button' | t }}</span>
+        <app-svg-icon name="arrow-right" class="rtl:-scale-x-100" />
+      </a>
+    </div>
+  </div>
+</section>

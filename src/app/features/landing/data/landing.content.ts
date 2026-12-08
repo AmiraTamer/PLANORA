@@ -1,5 +1,5 @@
-import { Capability, ContactInfoItem, HeroPillar, ProcessStep } from '../models/landing.models';
-import { InquiryType } from '../models/contact-request.model';
+import { Capability, ContactInfoItem, HeroPillar, ProcessStep } from '../models/landing.interface';
+import { InquiryType } from '../models/contact-request.interface';
 
 /** Static landing content (structure + icon mapping). Copy lives in core/i18n. */
 
