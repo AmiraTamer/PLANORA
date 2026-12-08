@@ -1,0 +1,32 @@
+<section id="platform" class="section bg-canvas" aria-labelledby="platform-title">
+  <div class="container-page flex flex-col items-center gap-12">
+    <app-section-heading
+      eyebrow="capabilities.eyebrow"
+      [title]="title"
+      subtitle="capabilities.subtitle"
+      headingId="platform-title"
+    />
+
+    <ul class="grid w-full gap-6 md:grid-cols-2 lg:grid-cols-3">
+      @for (item of items; track item.id; let i = $index) {
+        <li class="card flex flex-col justify-between p-6">
+          <article class="flex flex-col gap-1.5 pb-4">
+            <div class="flex items-center justify-between">
+              <span class="flex size-10 items-center justify-center rounded-base bg-tint text-highlight">
+                <app-svg-icon [name]="item.icon" [size]="20" />
+              </span>
+              <span class="text-caption font-semibold text-ink-muted" aria-hidden="true">{{ (i + 1).toString().padStart(2, '0') }}</span>
+            </div>
+            <h3 class="pt-2 text-lead font-semibold text-ink" data-i18n>{{ item.titleKey | t }}</h3>
+            <p class="text-body leading-[22.8px] text-ink-muted" data-i18n>{{ item.descriptionKey | t }}</p>
+          </article>
+          <ul class="flex flex-wrap gap-2 border-t border-line pt-3">
+            @for (tag of item.tagKeys; track tag) {
+              <li class="tag" data-i18n>{{ tag | t }}</li>
+            }
+          </ul>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

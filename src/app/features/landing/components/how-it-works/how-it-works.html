@@ -1,0 +1,29 @@
+<section id="how-it-works" class="section bg-surface" aria-labelledby="process-title">
+  <div class="container-page flex flex-col items-center gap-12">
+    <app-section-heading eyebrow="process.eyebrow" [title]="title" subtitle="process.subtitle" headingId="process-title" />
+
+    <!-- Horizontal timeline on desktop, grid on tablet, vertical timeline on mobile -->
+    <div class="relative w-full">
+      <div class="absolute inset-x-8 top-10 hidden h-px bg-line xl:block" aria-hidden="true"></div>
+      <div class="absolute start-5 top-5 bottom-5 w-px bg-line md:hidden" aria-hidden="true"></div>
+
+      <ol class="relative grid gap-5 md:grid-cols-3 xl:grid-cols-6">
+        @for (step of steps; track step.id; let i = $index; let first = $first) {
+          <li class="flex gap-4 md:flex-col md:gap-2 md:rounded-card md:border md:border-line md:bg-canvas md:p-5">
+            <span
+              class="relative flex size-10 shrink-0 items-center justify-center rounded-full text-label font-bold text-white"
+              [class.bg-brand-navy]="first"
+              [class.bg-brand-blue]="!first"
+            >
+              {{ (i + 1).toString().padStart(2, '0') }}
+            </span>
+            <div class="flex-1 rounded-card border border-line bg-canvas p-4 md:border-0 md:bg-transparent md:p-0">
+              <h3 class="text-body leading-5 font-semibold text-ink md:pt-2" data-i18n>{{ step.titleKey | t }}</h3>
+              <p class="mt-1 text-caption leading-[19.5px] text-ink-muted" data-i18n>{{ step.descriptionKey | t }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>

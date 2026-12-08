@@ -1,0 +1,170 @@
+<section id="contact" class="section border-b-0 bg-surface" aria-labelledby="contact-title">
+  <div class="container-page">
+    <div class="mx-auto grid max-w-272 gap-10 lg:grid-cols-[430fr_618fr]">
+      <!-- Info -->
+      <div class="flex flex-col gap-6">
+        <div class="flex flex-col gap-3">
+          <app-section-heading eyebrow="contact.eyebrow" [title]="title" align="start" headingId="contact-title" />
+          <p class="text-body leading-[22.8px] text-ink-muted" data-i18n>{{ 'contact.subtitle' | t }}</p>
+        </div>
+
+        <ul class="card flex flex-col gap-4 bg-canvas p-5">
+          @for (item of info; track item.labelKey) {
+            <li class="flex gap-3">
+              <app-svg-icon [name]="item.icon" [size]="20" class="mt-0.5 text-highlight" />
+              <div class="flex flex-col gap-0.5">
+                <span class="text-caption text-ink-muted" data-i18n>{{ item.labelKey | t }}</span>
+                @if (item.translatable) {
+                  <span class="text-body leading-5 font-semibold text-ink" data-i18n>{{ item.value | t }}</span>
+                } @else {
+                  <span class="text-body leading-5 font-semibold text-ink" dir="ltr">{{ item.value }}</span>
+                }
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Form -->
+      <form
+        class="card flex flex-col gap-4 bg-canvas p-5 shadow-card sm:p-8"
+        [formGroup]="form"
+        novalidate
+        (ngSubmit)="submit()"
+      >
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="contact-name" class="field-label"><span data-i18n>{{ 'contact.form.fullName' | t }}</span> *</label>
+            <input
+              id="contact-name"
+              type="text"
+              autocomplete="name"
+              class="field-input"
+              formControlName="fullName"
+              [placeholder]="'contact.form.fullNamePlaceholder' | t"
+              [attr.aria-invalid]="errorKey('fullName') ? true : null"
+              aria-describedby="contact-name-error"
+              data-i18n
+            />
+            @if (errorKey('fullName'); as key) {
+              <p id="contact-name-error" class="field-error" data-i18n>{{ key | t }}</p>
+            }
+          </div>
+          <div>
+            <label for="contact-email" class="field-label"><span data-i18n>{{ 'contact.form.email' | t }}</span> *</label>
+            <input
+              id="contact-email"
+              type="email"
+              autocomplete="email"
+              dir="ltr"
+              class="field-input rtl:text-end"
+              formControlName="email"
+              [placeholder]="'contact.form.emailPlaceholder' | t"
+              [attr.aria-invalid]="errorKey('email') ? true : null"
+              aria-describedby="contact-email-error"
+            />
+            @if (errorKey('email'); as key) {
+              <p id="contact-email-error" class="field-error" data-i18n>{{ key | t }}</p>
+            }
+          </div>
+          <div>
+            <label for="contact-company" class="field-label"><span data-i18n>{{ 'contact.form.company' | t }}</span> *</label>
+            <input
+              id="contact-company"
+              type="text"
+              autocomplete="organization"
+              class="field-input"
+              formControlName="company"
+              [placeholder]="'contact.form.companyPlaceholder' | t"
+              [attr.aria-invalid]="errorKey('company') ? true : null"
+              aria-describedby="contact-company-error"
+              data-i18n
+            />
+            @if (errorKey('company'); as key) {
+              <p id="contact-company-error" class="field-error" data-i18n>{{ key | t }}</p>
+            }
+          </div>
+          <div>
+            <label for="contact-inquiry" class="field-label" data-i18n>{{ 'contact.form.inquiryType' | t }}</label>
+            <div class="relative">
+              <select id="contact-inquiry" class="field-input appearance-none bg-none pe-10" formControlName="inquiryType">
+                @for (type of inquiryTypes; track type) {
+                  <option [value]="type" data-i18n>{{ 'contact.inquiry.' + type | t }}</option>
+                }
+              </select>
+              <fa-icon
+                icon="chevron-down"
+                class="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 text-xs text-ink-muted"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="contact-subject" class="field-label"><span data-i18n>{{ 'contact.form.subject' | t }}</span> *</label>
+          <input
+            id="contact-subject"
+            type="text"
+            class="field-input"
+            formControlName="subject"
+            [placeholder]="'contact.form.subjectPlaceholder' | t"
+            [attr.aria-invalid]="errorKey('subject') ? true : null"
+            aria-describedby="contact-subject-error"
+            data-i18n
+          />
+          @if (errorKey('subject'); as key) {
+            <p id="contact-subject-error" class="field-error" data-i18n>{{ key | t }}</p>
+          }
+        </div>
+
+        <div>
+          <label for="contact-message" class="field-label"><span data-i18n>{{ 'contact.form.message' | t }}</span> *</label>
+          <textarea
+            id="contact-message"
+            rows="4"
+            class="field-input min-h-24 resize-y"
+            formControlName="message"
+            [placeholder]="'contact.form.messagePlaceholder' | t"
+            [attr.aria-invalid]="errorKey('message') ? true : null"
+            aria-describedby="contact-message-error"
+            data-i18n
+          ></textarea>
+          @if (errorKey('message'); as key) {
+            <p id="contact-message-error" class="field-error" data-i18n>{{ key | t }}</p>
+          }
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <button type="submit" class="btn btn-primary btn-lg self-start" [disabled]="state() === 'submitting'">
+            @if (state() === 'submitting') {
+              <fa-icon icon="spinner" animation="spin" />
+              <span data-i18n>{{ 'contact.form.sending' | t }}</span>
+            } @else {
+              <span data-i18n>{{ 'contact.form.submit' | t }}</span>
+              <app-svg-icon name="send" class="rtl:-scale-x-100" />
+            }
+          </button>
+
+          <div aria-live="polite">
+            @if (state() === 'success') {
+              <div class="flex gap-2 rounded-base border border-success bg-success-tint p-3 text-body text-brand-navy" role="status">
+                <fa-icon icon="circle-check" class="mt-0.5 text-success" />
+                <div>
+                  <p data-i18n>{{ 'contact.form.success' | t }}</p>
+                  @if (wasMock()) {
+                    <p class="mt-1 text-caption text-ink-muted dark:text-brand-navy/70" data-i18n>{{ 'contact.form.demoNote' | t }}</p>
+                  }
+                </div>
+              </div>
+            } @else if (state() === 'error') {
+              <div class="flex gap-2 rounded-base border border-danger bg-danger-tint p-3 text-body text-brand-navy" role="alert">
+                <fa-icon icon="circle-exclamation" class="mt-0.5 text-danger" />
+                <p data-i18n>{{ 'contact.form.error' | t }}</p>
+              </div>
+            }
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

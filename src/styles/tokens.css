@@ -1,68 +1,110 @@
 /*
  * PLANORA DESIGN TOKENS
  * ------------------------------------------------------------------
- * ⚠️ ALL VALUES BELOW ARE PLACEHOLDERS.
- * Replace them with the real values from Figma:
- * https://www.figma.com/design/tDgsYgf4nZmjtcl6o5Cx2R/graduation-project
+ * Source of truth: Figma style page "Html → Body" (node 218-5)
+ * https://www.figma.com/design/tDgsYgf4nZmjtcl6o5Cx2R/graduation-project?node-id=218-5
  *
- * Every token here becomes a Tailwind utility automatically, e.g.
- *   --color-primary-500  -> bg-primary-500 / text-primary-500
- *   --font-heading       -> font-heading
- *   --radius-card        -> rounded-card
- *   --shadow-card        -> shadow-card
- *   --breakpoint-3xl     -> 3xl:*
+ * Every token becomes a Tailwind utility, e.g.
+ *   --color-brand-navy -> bg-brand-navy / text-brand-navy
+ *   --text-h2          -> text-h2 (size + line-height + tracking)
+ *   --radius-card      -> rounded-card
+ *
+ * Semantic colors (canvas, surface, ink, line, ...) switch in dark mode
+ * via the `.dark` class on <html> (see bottom of this file).
  */
+
+/* `dark:` variant follows the .dark class on <html> (set by ThemeService) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  /* ---------- Colors: PLACEHOLDER (green / sustainability direction) ---------- */
-  --color-primary-50: #f0fdf4;  /* PLACEHOLDER */
-  --color-primary-100: #dcfce7; /* PLACEHOLDER */
-  --color-primary-200: #bbf7d0; /* PLACEHOLDER */
-  --color-primary-300: #86efac; /* PLACEHOLDER */
-  --color-primary-400: #4ade80; /* PLACEHOLDER */
-  --color-primary-500: #22c55e; /* PLACEHOLDER */
-  --color-primary-600: #16a34a; /* PLACEHOLDER */
-  --color-primary-700: #15803d; /* PLACEHOLDER */
-  --color-primary-800: #166534; /* PLACEHOLDER */
-  --color-primary-900: #14532d; /* PLACEHOLDER */
+  /* ---------- Brand & accent (Figma: Brand & Accent Colors) ---------- */
+  --color-brand-navy: #1b365d;   /* Primary Navy — headings, brand */
+  --color-brand-blue: #005a9c;   /* Deep Blue — primary CTA, active links */
+  --color-brand-sky: #60c1e5;    /* Sky Blue — charts, dark primary */
+  --color-brand-ice: #a0e0ef;    /* Ice Blue — secondary data, highlights */
 
-  --color-secondary-50: #f0fdfa;  /* PLACEHOLDER */
-  --color-secondary-100: #ccfbf1; /* PLACEHOLDER */
-  --color-secondary-500: #14b8a6; /* PLACEHOLDER */
-  --color-secondary-600: #0d9488; /* PLACEHOLDER */
-  --color-secondary-700: #0f766e; /* PLACEHOLDER */
+  --color-accent: #ea580c;        /* Accent Orange */
+  --color-accent-strong: #c2410c; /* Orange Strong — hover & contrast */
+  --color-accent-light: #fb923c;  /* Orange Light — dark-mode accent */
+  --color-accent-tint: #fff7ed;   /* Orange Tint — priority badge surface */
 
-  --color-accent-100: #fef9c3; /* PLACEHOLDER */
-  --color-accent-500: #eab308; /* PLACEHOLDER */
-  --color-accent-600: #ca8a04; /* PLACEHOLDER */
+  /* ---------- Semantic status (Figma: Semantic Status & Tints) ---------- */
+  --color-success: #2e9d75;
+  --color-success-tint: #ecfdf5;
+  --color-warning: #e9a23b;
+  --color-warning-tint: #fffbeb;
+  --color-danger: #dc5252;
+  --color-danger-tint: #fef2f2;
+  --color-info: #005a9c;
+  --color-info-tint: #eff8ff;
 
-  --color-surface: #ffffff;       /* PLACEHOLDER: page background */
-  --color-surface-muted: #f8fafc; /* PLACEHOLDER: section background */
-  --color-ink: #0f172a;           /* PLACEHOLDER: main text */
-  --color-ink-muted: #64748b;     /* PLACEHOLDER: secondary text */
-  --color-line: #e2e8f0;          /* PLACEHOLDER: borders */
+  /* ---------- Semantic surfaces & text (light values; dark below) ---------- */
+  --color-canvas: #f7fafc;    /* Light Background — app canvas / alt sections */
+  --color-surface: #ffffff;   /* Light Surface — cards, modals, inputs */
+  --color-line: #e8edf3;      /* Light Outline — 1px card & table borders */
+  --color-ink: #1b365d;       /* Headings & primary text */
+  --color-ink-muted: #64748b; /* Neutral Gray — secondary text & labels */
+  --color-highlight: #005a9c; /* Italic heading highlight, eyebrows */
+  --color-tint: #eff8ff;      /* Icon tiles, info pills */
+  --color-subtle: #f1f5f9;    /* Neutral tint — progress tracks */
+  --color-placeholder: #9ca3af;
+  --color-band: #1b365d;      /* Navy bands: final CTA, footer */
 
-  --color-success: #16a34a; /* PLACEHOLDER */
-  --color-warning: #f59e0b; /* PLACEHOLDER */
-  --color-danger: #dc2626;  /* PLACEHOLDER */
-  --color-info: #0284c7;    /* PLACEHOLDER */
+  /* ---------- Typography (Figma: Typography Scale) ---------- */
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --font-arabic: "Cairo Variable", "Cairo", ui-sans-serif, system-ui, sans-serif;
 
-  /* ---------- Typography: PLACEHOLDER (system fonts until Figma fonts are known) ---------- */
-  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;    /* PLACEHOLDER */
-  --font-heading: ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif; /* PLACEHOLDER */
-  --font-body: ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;    /* PLACEHOLDER */
+  --text-display: 2.75rem; /* 44 / 52 — serif display */
+  --text-display--line-height: 3.25rem;
+  --text-display--letter-spacing: -0.03125rem;
+  --text-h2: 2.125rem; /* 34 / 42 — section headings */
+  --text-h2--line-height: 2.625rem;
+  --text-h2--letter-spacing: -0.01875rem;
+  --text-headline: 1.875rem; /* 30 / 38 — headline-lg */
+  --text-headline--line-height: 2.375rem;
+  --text-title: 1.375rem; /* 22 / 30 — headline-md */
+  --text-title--line-height: 1.875rem;
+  --text-lead: 1rem; /* 16 / 24 — title-md */
+  --text-lead--line-height: 1.5rem;
+  --text-body: 0.875rem; /* 14 / 22 — body-md */
+  --text-body--line-height: 1.375rem;
+  --text-label: 0.8125rem; /* 13 / 20 — labels, nav */
+  --text-label--line-height: 1.25rem;
+  --text-caption: 0.75rem; /* 12 / 18 — captions, tags */
+  --text-caption--line-height: 1.125rem;
 
-  /* ---------- Radii: PLACEHOLDER ---------- */
-  --radius-btn: 0.5rem;   /* PLACEHOLDER */
-  --radius-input: 0.5rem; /* PLACEHOLDER */
-  --radius-card: 0.75rem; /* PLACEHOLDER */
+  /* ---------- Radius (Figma: Border Radius Scale) ---------- */
+  --radius-sm: 4px;   /* sm */
+  --radius-base: 8px; /* base — buttons, inputs */
+  --radius-md: 12px;  /* md */
+  --radius-lg: 14px;  /* lg — cards */
+  --radius-card: 14px;
 
-  /* ---------- Shadows: PLACEHOLDER ---------- */
-  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08); /* PLACEHOLDER */
-  --shadow-elevated: 0 10px 25px -5px rgb(0 0 0 / 0.12);                          /* PLACEHOLDER */
+  /* ---------- Shadows ---------- */
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 
-  /* ---------- Breakpoints: Tailwind defaults (sm 40rem, md 48rem, lg 64rem, xl 80rem, 2xl 96rem) ---------- */
-  --breakpoint-3xl: 120rem; /* PLACEHOLDER: extra-wide screens */
+  /* ---------- Layout ---------- */
+  --container-page: 80rem; /* 1280 frame, 32px gutters -> 1216 content */
+  --spacing-header: 4.25rem; /* 68px top bar */
+}
 
-  /* ---------- Layout: PLACEHOLDER ---------- */
-  --container-page: 80rem; /* PLACEHOLDER: max content width */
+/* ---------- Dark theme (Figma: Light & Dark Surfaces) ---------- */
+.dark {
+  color-scheme: dark;
+  --color-canvas: #101827;   /* Dark Background */
+  --color-surface: #182437;  /* Dark Surface */
+  --color-line: #1e3048;     /* Dark Elevated (used as outline) */
+  --color-ink: #f1f5f9;
+  --color-ink-muted: #94a3b8; /* NOT in Figma — readable gray on dark surfaces */
+  --color-highlight: #60c1e5; /* Sky Blue — "Dark Primary" */
+  --color-tint: #1e3048;
+  --color-subtle: #1e3048;
+  --color-band: #0b1423;     /* Dark Sidebar */
+}
+
+/* ---------- Arabic: Cairo for everything (DM Serif has no Arabic glyphs) ---------- */
+html:lang(ar) {
+  --font-sans: var(--font-arabic);
+  --font-display: var(--font-arabic);
 }

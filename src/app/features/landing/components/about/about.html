@@ -1,0 +1,21 @@
+<section id="about" class="section bg-surface" aria-labelledby="about-title">
+  <div class="container-page flex flex-col items-center gap-10">
+    <div class="flex max-w-3xl flex-col items-center gap-3 text-center">
+      <app-section-heading eyebrow="about.eyebrow" [title]="title" headingId="about-title" />
+      <p class="pt-1 text-lead font-medium text-ink" data-i18n>{{ 'about.lead' | t }}</p>
+      <p class="text-body leading-[22.8px] text-ink-muted" data-i18n>{{ 'about.body' | t }}</p>
+    </div>
+
+    <figure class="card w-full max-w-240 overflow-hidden bg-canvas shadow-card">
+      <div class="relative aspect-[958/320] w-full">
+        <img ngSrc="assets/images/about.png" fill sizes="(min-width: 1024px) 75vw, 100vw" [alt]="'about.imageAlt' | t" class="object-cover" />
+      </div>
+      <figcaption
+        class="flex flex-col gap-1 border-t border-line bg-surface px-6 py-4 md:flex-row md:items-center md:justify-between md:gap-6"
+      >
+        <span class="text-label font-semibold text-ink" data-i18n>{{ 'about.captionTitle' | t }}</span>
+        <span class="text-caption text-ink-muted" data-i18n>{{ 'about.captionText' | t }}</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>

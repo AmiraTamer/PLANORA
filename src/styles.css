@@ -1,7 +1,14 @@
 /*
  * Global stylesheet entry.
- * Order matters: Tailwind -> Flowbite -> project tokens -> base -> components.
+ * Order matters: fonts -> Tailwind -> Flowbite -> Planora tokens -> base -> components.
  */
+
+/* Self-hosted fonts (@fontsource) */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/cairo";
+@import "@fontsource/dm-serif-display/400.css";
+@import "@fontsource/dm-serif-display/400-italic.css";
+
 @import "tailwindcss";
 
 /* Flowbite (Tailwind v4): default theme variables + plugin + scan its sources */
@@ -9,7 +16,7 @@
 @plugin "flowbite/plugin";
 @source "../node_modules/flowbite";
 
-/* Planora design system */
+/* Planora design system (values from Figma "Html → Body" style page) */
 @import "./styles/tokens.css";
 @import "./styles/base.css";
 @import "./styles/components.css";

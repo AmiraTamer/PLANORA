@@ -1,23 +1,41 @@
-/* Base element styles. Keep minimal; real typography comes from Figma. */
+/* Base element styles. */
 @layer base {
   html {
     @apply scroll-smooth antialiased;
+    scroll-padding-top: var(--spacing-header);
   }
 
   body {
-    @apply bg-surface font-body text-ink;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-heading;
+    @apply bg-surface font-sans text-ink;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-primary-500;
+    @apply outline-2 outline-offset-2 outline-brand-blue;
   }
+
+  /* Arabic: never letter-space (it breaks glyph joining); serif styles map to Cairo Bold. */
+  html:lang(ar) * {
+    letter-spacing: 0 !important;
+  }
+
+  /*
+   * Initial Arabic load (see inline script in index.html):
+   * while translations are being applied, hide ONLY translatable text.
+   * Layout, images, cards and button backgrounds stay visible.
+   */
+  html.i18n-pending [data-i18n] {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+  }
+  html.i18n-pending [data-i18n]::placeholder {
+    color: transparent !important;
+  }
+}
+
+/* Unlayered on purpose: must win over utility classes such as .italic / .font-medium. */
+html:lang(ar) :is(h1, h2) {
+  font-weight: 700;
+}
+html:lang(ar) em {
+  font-style: normal; /* Cairo has no italic — avoid synthetic slanting */
 }

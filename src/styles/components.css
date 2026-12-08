@@ -1,51 +1,78 @@
 /*
- * Reusable component classes built on the tokens.
- * Shapes/sizes are PLACEHOLDERS until matched to Figma.
+ * Reusable component classes (Figma: Core UI Components & Layout Tokens).
  */
 @layer components {
-  /* Layout */
+  /* ---------- Layout ---------- */
   .container-page {
     @apply mx-auto w-full max-w-(--container-page) px-4 sm:px-6 lg:px-8;
   }
+  .section {
+    @apply border-b border-line py-16 md:py-20 lg:py-24;
+  }
 
-  /* Buttons */
+  /* ---------- Typography helpers ---------- */
+  .eyebrow {
+    @apply text-label font-medium tracking-[0.1em] text-highlight uppercase;
+  }
+  .heading-2 {
+    @apply font-display text-[1.75rem] leading-9 text-ink md:text-h2;
+  }
+  .heading-highlight {
+    @apply text-highlight italic;
+  }
+
+  /* ---------- Buttons (Figma: Button Hierarchy) ---------- */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-btn px-5 py-2.5 text-sm font-medium
-      transition-colors focus-visible:outline-2 focus-visible:outline-offset-2
-      disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-base px-4 py-2 text-body leading-5 font-semibold
+      transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-lg {
+    @apply px-6 py-3;
   }
   .btn-primary {
-    @apply bg-primary-600 text-white hover:bg-primary-700 focus-visible:outline-primary-500;
+    @apply bg-brand-blue text-white hover:bg-brand-navy focus-visible:outline-brand-blue;
   }
-  .btn-secondary {
-    @apply bg-secondary-600 text-white hover:bg-secondary-700 focus-visible:outline-secondary-500;
+  .btn-navy {
+    @apply bg-brand-navy text-white hover:bg-brand-blue;
+  }
+  .btn-accent {
+    @apply bg-accent-strong text-white hover:bg-accent focus-visible:outline-accent;
   }
   .btn-outline {
-    @apply border border-primary-600 text-primary-700 hover:bg-primary-50;
+    @apply border border-line bg-surface text-ink hover:bg-canvas;
+  }
+  .btn-destructive {
+    @apply border border-danger bg-danger-tint text-brand-navy hover:bg-danger hover:text-white;
   }
   .btn-ghost {
-    @apply text-primary-700 hover:bg-primary-50;
+    @apply text-ink hover:bg-canvas;
   }
 
-  /* Forms */
-  .label {
-    @apply mb-1.5 block text-sm font-medium text-ink;
+  /* ---------- Forms (Figma: Input Field Specimen) ---------- */
+  .field-label {
+    @apply mb-1.5 block text-label font-medium text-ink;
   }
-  .input {
-    @apply block w-full rounded-input border border-line bg-white px-3.5 py-2.5 text-sm text-ink
-      placeholder:text-ink-muted focus:border-primary-500 focus:ring-2 focus:ring-primary-200 focus:outline-none;
+  .field-input {
+    @apply block w-full rounded-base border border-line bg-surface px-4 py-2.5 text-body text-ink
+      placeholder:text-placeholder transition-colors
+      focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 focus:outline-none
+      aria-invalid:border-danger aria-invalid:focus:ring-danger/20;
+  }
+  .field-error {
+    @apply mt-1.5 text-caption text-danger;
   }
 
-  /* Cards */
+  /* ---------- Cards ---------- */
   .card {
-    @apply rounded-card border border-line bg-white p-6 shadow-card;
-  }
-  .card-title {
-    @apply mb-2 text-lg font-semibold text-ink;
+    @apply rounded-card border border-line bg-surface;
   }
 
-  /* Badges */
-  .badge-primary {
-    @apply inline-flex items-center gap-1.5 rounded-full bg-primary-100 px-3 py-1 text-xs font-medium text-primary-800;
+  /* ---------- Badges / pills ---------- */
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-caption font-medium;
+  }
+  .tag {
+    @apply rounded-sm bg-canvas px-2 py-1 text-caption text-ink;
   }
 }

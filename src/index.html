@@ -1,11 +1,38 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8" />
     <title>Planora</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="PLANORA — carbon accounting and sustainability management platform." />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <!--
+      Runs before first paint (keep it tiny, no dependencies).
+      Applies the saved theme and language direction so the prerendered page does not flash.
+      If Arabic is saved, translatable text ([data-i18n]) is hidden until Angular applies Arabic
+      (LanguageService.markReady). Fail-safes: a timeout and window errors always reveal the text.
+      Storage keys must match theme.service.ts / language.service.ts.
+    -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          if (localStorage.getItem('planora.theme') === 'dark') root.classList.add('dark');
+          if (localStorage.getItem('planora.lang') === 'ar') {
+            root.lang = 'ar';
+            root.dir = 'rtl';
+            root.classList.add('i18n-pending');
+            var reveal = function () { root.classList.remove('i18n-pending'); };
+            setTimeout(reveal, 1000);
+            window.addEventListener('error', reveal);
+            window.addEventListener('unhandledrejection', reveal);
+          }
+        } catch (e) {
+          root.classList.remove('i18n-pending');
+        }
+      })();
+    </script>
   </head>
   <body>
     <app-root></app-root>

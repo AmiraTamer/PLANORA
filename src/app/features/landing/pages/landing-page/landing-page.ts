@@ -1,23 +1,25 @@
-import { ChangeDetectionStrategy, Component, afterNextRender, inject } from '@angular/core';
-import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { FlowbiteService } from '../../../../core/services/flowbite.service';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { About } from '../../components/about/about';
+import { Capabilities } from '../../components/capabilities/capabilities';
+import { CarbonCalculator } from '../../components/carbon-calculator/carbon-calculator';
+import { ContactSection } from '../../components/contact-section/contact-section';
+import { FinalCta } from '../../components/final-cta/final-cta';
+import { Hero } from '../../components/hero/hero';
+import { HowItWorks } from '../../components/how-it-works/how-it-works';
 
-/**
- * TEMPORARY setup-verification page.
- * Replace with the real landing page from Figma in Phase 2.
- */
+/** Landing page (Figma frame 224-1056) — composes the sections only. */
 @Component({
   selector: 'app-landing-page',
-  imports: [FontAwesomeModule],
-  templateUrl: './landing-page.html',
+  imports: [Hero, About, Capabilities, HowItWorks, CarbonCalculator, ContactSection, FinalCta],
+  template: `
+    <app-hero />
+    <app-about />
+    <app-capabilities />
+    <app-how-it-works />
+    <app-carbon-calculator />
+    <app-contact-section />
+    <app-final-cta />
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LandingPage {
-  private readonly flowbite = inject(FlowbiteService);
-
-  constructor() {
-    afterNextRender(() => {
-      void this.flowbite.init();
-    });
-  }
-}
+export class LandingPage {}

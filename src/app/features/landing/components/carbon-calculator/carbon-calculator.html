@@ -1,0 +1,134 @@
+<section id="calculator" class="section bg-canvas" aria-labelledby="calculator-title">
+  <div class="container-page flex flex-col items-center gap-10">
+    <app-section-heading
+      eyebrow="calculator.eyebrow"
+      [title]="title"
+      subtitle="calculator.subtitle"
+      headingId="calculator-title"
+    />
+
+    <div class="card w-full max-w-240 p-5 shadow-card sm:p-8">
+      <div class="grid gap-8 lg:grid-cols-[354fr_508fr]">
+        <!-- Inputs -->
+        <form [formGroup]="form" class="flex flex-col gap-5" novalidate (submit)="$event.preventDefault()">
+          <div>
+            <label for="calc-electricity" class="field-label" data-i18n>{{ 'calculator.electricityLabel' | t }}</label>
+            <input
+              id="calc-electricity"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              class="field-input h-12 bg-canvas"
+              formControlName="electricityKwh"
+              [attr.aria-invalid]="errorKey('electricityKwh') ? true : null"
+              aria-describedby="calc-electricity-error"
+            />
+            @if (errorKey('electricityKwh'); as key) {
+              <p id="calc-electricity-error" class="field-error" data-i18n>{{ key | t }}</p>
+            }
+          </div>
+
+          <div>
+            <label for="calc-fuel" class="field-label" data-i18n>{{ 'calculator.fuelLabel' | t }}</label>
+            <input
+              id="calc-fuel"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              class="field-input h-12 bg-canvas"
+              formControlName="fuelLiters"
+              [attr.aria-invalid]="errorKey('fuelLiters') ? true : null"
+              aria-describedby="calc-fuel-error"
+            />
+            @if (errorKey('fuelLiters'); as key) {
+              <p id="calc-fuel-error" class="field-error" data-i18n>{{ key | t }}</p>
+            }
+          </div>
+
+          <div>
+            <label for="calc-fuel-type" class="field-label" data-i18n>{{ 'calculator.fuelTypeLabel' | t }}</label>
+            <div class="relative">
+              <select id="calc-fuel-type" class="field-input h-11.5 appearance-none bg-none bg-canvas pe-10" formControlName="fuelType">
+                @for (type of fuelTypes; track type) {
+                  <option [value]="type" data-i18n>{{ 'calculator.fuelTypes.' + type | t }}</option>
+                }
+              </select>
+              <fa-icon
+                icon="chevron-down"
+                class="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 text-xs text-ink-muted"
+              />
+            </div>
+          </div>
+        </form>
+
+        <!-- Results (illustrative) -->
+        <div
+          class="flex flex-col gap-5 rounded-card border border-line bg-canvas p-5 sm:p-6"
+          aria-live="polite"
+          [attr.aria-label]="'calculator.resultLabel' | t"
+        >
+          <div class="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
+            <div class="flex flex-col gap-1.5">
+              <p class="text-caption tracking-[0.05em] text-ink-muted uppercase" data-i18n>{{ 'calculator.resultLabel' | t }}</p>
+              <p class="flex items-baseline gap-2">
+                <span class="text-headline font-bold tracking-[-0.03125rem] text-ink" dir="ltr">{{ estimate().totalKg | number: '1.1-1' }}</span>
+                <span class="text-body leading-5 font-semibold text-ink-muted" data-i18n>{{ 'calculator.unit' | t }}</span>
+              </p>
+            </div>
+            <span class="pill bg-tint text-highlight">
+              <span data-i18n>{{ 'calculator.largestSource' | t }} {{ 'calculator.' + estimate().largestSource | t }}</span>
+              <span dir="ltr">({{ estimate().largestSource === 'electricity' ? estimate().electricityShare : estimate().fuelShare }}%)</span>
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-4 text-caption text-ink-muted">
+              <span data-i18n>{{ 'calculator.barLabel' | t }}</span>
+              <span class="flex shrink-0 gap-1 whitespace-nowrap">
+                <span>{{ estimate().electricityShare }}%</span><span aria-hidden="true">/</span><span>{{ estimate().fuelShare }}%</span>
+              </span>
+            </div>
+            <div
+              class="flex h-3 overflow-hidden rounded-full bg-subtle"
+              role="img"
+              [attr.aria-label]="('calculator.barLabel' | t) + ': ' + estimate().electricityShare + '% / ' + estimate().fuelShare + '%'"
+            >
+              <span class="h-full bg-brand-blue transition-[width] duration-300" [style.width.%]="estimate().electricityShare"></span>
+              <span class="h-full bg-brand-sky transition-[width] duration-300" [style.width.%]="estimate().fuelShare"></span>
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="flex flex-col gap-1 rounded-base border border-line bg-surface p-4">
+              <span class="flex items-center gap-2 text-caption text-ink-muted">
+                <span class="size-2.5 rounded-full bg-brand-blue" aria-hidden="true"></span>
+                <span data-i18n>{{ 'calculator.electricityScope' | t }}</span>
+              </span>
+              <span class="inline-flex flex-wrap gap-1 text-lead font-semibold text-ink">
+                <span dir="ltr">{{ estimate().electricityKg | number: '1.1-1' }}</span>
+                <span data-i18n>{{ 'calculator.unit' | t }}</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-1 rounded-base border border-line bg-surface p-4">
+              <span class="flex items-center gap-2 text-caption text-ink-muted">
+                <span class="size-2.5 rounded-full bg-brand-sky" aria-hidden="true"></span>
+                <span data-i18n>{{ 'calculator.fuelScope' | t }}</span>
+              </span>
+              <span class="inline-flex flex-wrap gap-1 text-lead font-semibold text-ink">
+                <span dir="ltr">{{ estimate().fuelKg | number: '1.1-1' }}</span>
+                <span data-i18n>{{ 'calculator.unit' | t }}</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+            <p class="max-w-64 text-caption text-ink-muted" data-i18n>{{ 'calculator.note' | t }}</p>
+            <a [routerLink]="register" class="btn btn-primary shrink-0 px-5 text-label font-medium" data-i18n>
+              {{ 'calculator.explore' | t }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
