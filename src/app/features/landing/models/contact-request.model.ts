@@ -1,4 +1,4 @@
-export type InquiryType = 'demo' | 'general' | 'partnership' | 'support';
+export type InquiryType = 'demo' | 'general' | 'partnership' | 'support' | 'consultant';
 
 /** Payload of the landing contact form. The backend contract is not defined yet. */
 export interface ContactRequest {

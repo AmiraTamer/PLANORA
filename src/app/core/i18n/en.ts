@@ -175,6 +175,7 @@ export const EN = {
       general: 'General Inquiry',
       partnership: 'Partnership',
       support: 'Technical Support',
+      consultant: 'Consultant',
     },
   },
   cta: {

@@ -167,6 +167,7 @@ export const AR: Translations = {
       general: 'استفسار عام',
       partnership: 'شراكة',
       support: 'دعم فني',
+      consultant: 'طلب استشارة',
     },
   },
   cta: {

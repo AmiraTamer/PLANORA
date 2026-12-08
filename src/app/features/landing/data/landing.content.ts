@@ -42,4 +42,4 @@ export const CONTACT_INFO: readonly ContactInfoItem[] = [
   { icon: 'contact-office', labelKey: 'contact.officeLabel', value: 'contact.officeValue', translatable: true },
 ];
 
-export const INQUIRY_TYPES: readonly InquiryType[] = ['demo', 'general', 'partnership', 'support'];
+export const INQUIRY_TYPES: readonly InquiryType[] = ['demo', 'general', 'partnership', 'support', 'consultant'];
