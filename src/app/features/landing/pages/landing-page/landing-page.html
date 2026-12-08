@@ -1,0 +1,75 @@
+<!-- TEMPORARY setup-verification page (Phase 1). Will be replaced by the Figma landing page. -->
+<main class="min-h-screen bg-surface text-ink">
+  <div class="container-page py-16 space-y-10">
+    <header class="space-y-3">
+      <span class="badge-primary">
+        <fa-icon icon="leaf" />
+        Setup check
+      </span>
+      <h1 class="text-4xl font-bold font-heading text-primary-700">Planora is running</h1>
+      <p class="text-ink-muted max-w-prose">
+        Temporary page to verify Angular 21 + SSR, Tailwind CSS 4, Flowbite and Font Awesome.
+      </p>
+    </header>
+
+    <section class="grid gap-6 md:grid-cols-3">
+      <!-- 1. Tailwind utilities + design tokens -->
+      <article class="card" data-testid="tailwind-check">
+        <h2 class="card-title">Tailwind CSS 4</h2>
+        <p class="text-ink-muted">Utilities and &#64;theme tokens are applied.</p>
+        <div class="mt-4 flex gap-2">
+          <span class="size-8 rounded-md bg-primary-500"></span>
+          <span class="size-8 rounded-md bg-secondary-500"></span>
+          <span class="size-8 rounded-md bg-accent-500"></span>
+        </div>
+      </article>
+
+      <!-- 2. Flowbite interactive dropdown -->
+      <article class="card" data-testid="flowbite-check">
+        <h2 class="card-title">Flowbite</h2>
+        <p class="text-ink-muted mb-4">Click to open the dropdown.</p>
+        <button
+          id="verifyDropdownButton"
+          data-dropdown-toggle="verifyDropdown"
+          class="btn btn-primary"
+          type="button"
+        >
+          Options
+          <fa-icon icon="chevron-down" />
+        </button>
+        <div id="verifyDropdown" class="z-10 hidden w-44 rounded-card bg-white shadow-card">
+          <ul class="py-2 text-sm" aria-labelledby="verifyDropdownButton">
+            <li><a href="#" class="block px-4 py-2 hover:bg-primary-50">Dashboard</a></li>
+            <li><a href="#" class="block px-4 py-2 hover:bg-primary-50">Settings</a></li>
+            <li><a href="#" class="block px-4 py-2 hover:bg-primary-50">Sign out</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 3. Font Awesome -->
+      <article class="card" data-testid="fontawesome-check">
+        <h2 class="card-title">Font Awesome</h2>
+        <p class="text-ink-muted">Solid, regular and brand icons.</p>
+        <div class="mt-4 flex items-center gap-4 text-3xl text-primary-600">
+          <fa-icon icon="leaf" />
+          <fa-icon [icon]="['far', 'circle-check']" />
+          <fa-icon [icon]="['fab', 'github']" />
+        </div>
+      </article>
+    </section>
+
+    <section class="card space-y-4">
+      <h2 class="card-title">Base components</h2>
+      <div class="flex flex-wrap gap-3">
+        <button class="btn btn-primary" type="button">Primary</button>
+        <button class="btn btn-secondary" type="button">Secondary</button>
+        <button class="btn btn-outline" type="button">Outline</button>
+        <button class="btn btn-ghost" type="button">Ghost</button>
+      </div>
+      <label class="block max-w-sm">
+        <span class="label">Email</span>
+        <input class="input" type="email" placeholder="name@example.com" />
+      </label>
+    </section>
+  </div>
+</main>

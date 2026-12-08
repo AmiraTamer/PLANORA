@@ -1,0 +1,15 @@
+/*
+ * Global stylesheet entry.
+ * Order matters: Tailwind -> Flowbite -> project tokens -> base -> components.
+ */
+@import "tailwindcss";
+
+/* Flowbite (Tailwind v4): default theme variables + plugin + scan its sources */
+@import "flowbite/src/themes/default";
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+
+/* Planora design system */
+@import "./styles/tokens.css";
+@import "./styles/base.css";
+@import "./styles/components.css";

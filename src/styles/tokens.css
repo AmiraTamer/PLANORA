@@ -1,0 +1,68 @@
+/*
+ * PLANORA DESIGN TOKENS
+ * ------------------------------------------------------------------
+ * ⚠️ ALL VALUES BELOW ARE PLACEHOLDERS.
+ * Replace them with the real values from Figma:
+ * https://www.figma.com/design/tDgsYgf4nZmjtcl6o5Cx2R/graduation-project
+ *
+ * Every token here becomes a Tailwind utility automatically, e.g.
+ *   --color-primary-500  -> bg-primary-500 / text-primary-500
+ *   --font-heading       -> font-heading
+ *   --radius-card        -> rounded-card
+ *   --shadow-card        -> shadow-card
+ *   --breakpoint-3xl     -> 3xl:*
+ */
+@theme {
+  /* ---------- Colors: PLACEHOLDER (green / sustainability direction) ---------- */
+  --color-primary-50: #f0fdf4;  /* PLACEHOLDER */
+  --color-primary-100: #dcfce7; /* PLACEHOLDER */
+  --color-primary-200: #bbf7d0; /* PLACEHOLDER */
+  --color-primary-300: #86efac; /* PLACEHOLDER */
+  --color-primary-400: #4ade80; /* PLACEHOLDER */
+  --color-primary-500: #22c55e; /* PLACEHOLDER */
+  --color-primary-600: #16a34a; /* PLACEHOLDER */
+  --color-primary-700: #15803d; /* PLACEHOLDER */
+  --color-primary-800: #166534; /* PLACEHOLDER */
+  --color-primary-900: #14532d; /* PLACEHOLDER */
+
+  --color-secondary-50: #f0fdfa;  /* PLACEHOLDER */
+  --color-secondary-100: #ccfbf1; /* PLACEHOLDER */
+  --color-secondary-500: #14b8a6; /* PLACEHOLDER */
+  --color-secondary-600: #0d9488; /* PLACEHOLDER */
+  --color-secondary-700: #0f766e; /* PLACEHOLDER */
+
+  --color-accent-100: #fef9c3; /* PLACEHOLDER */
+  --color-accent-500: #eab308; /* PLACEHOLDER */
+  --color-accent-600: #ca8a04; /* PLACEHOLDER */
+
+  --color-surface: #ffffff;       /* PLACEHOLDER: page background */
+  --color-surface-muted: #f8fafc; /* PLACEHOLDER: section background */
+  --color-ink: #0f172a;           /* PLACEHOLDER: main text */
+  --color-ink-muted: #64748b;     /* PLACEHOLDER: secondary text */
+  --color-line: #e2e8f0;          /* PLACEHOLDER: borders */
+
+  --color-success: #16a34a; /* PLACEHOLDER */
+  --color-warning: #f59e0b; /* PLACEHOLDER */
+  --color-danger: #dc2626;  /* PLACEHOLDER */
+  --color-info: #0284c7;    /* PLACEHOLDER */
+
+  /* ---------- Typography: PLACEHOLDER (system fonts until Figma fonts are known) ---------- */
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;    /* PLACEHOLDER */
+  --font-heading: ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif; /* PLACEHOLDER */
+  --font-body: ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;    /* PLACEHOLDER */
+
+  /* ---------- Radii: PLACEHOLDER ---------- */
+  --radius-btn: 0.5rem;   /* PLACEHOLDER */
+  --radius-input: 0.5rem; /* PLACEHOLDER */
+  --radius-card: 0.75rem; /* PLACEHOLDER */
+
+  /* ---------- Shadows: PLACEHOLDER ---------- */
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08); /* PLACEHOLDER */
+  --shadow-elevated: 0 10px 25px -5px rgb(0 0 0 / 0.12);                          /* PLACEHOLDER */
+
+  /* ---------- Breakpoints: Tailwind defaults (sm 40rem, md 48rem, lg 64rem, xl 80rem, 2xl 96rem) ---------- */
+  --breakpoint-3xl: 120rem; /* PLACEHOLDER: extra-wide screens */
+
+  /* ---------- Layout: PLACEHOLDER ---------- */
+  --container-page: 80rem; /* PLACEHOLDER: max content width */
+}
