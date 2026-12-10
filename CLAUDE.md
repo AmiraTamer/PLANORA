@@ -90,3 +90,20 @@ src/app/
 - The carbon calculator is illustrative only — never present its numbers as official results.
 - Before committing: `npx tsc --noEmit -p tsconfig.app.json` and `npx ng build` must pass, and check
   the page in English + Arabic and light + dark.
+
+## Git Workflow
+
+Repository: `https://github.com/AmiraTamer/PLANORA.git`, branch `main`.
+
+1. Complete the feature or task first.
+2. Run the relevant checks: `npx ng build`, the related unit tests (`npx ng test --watch=false`) and
+   `npx tsc --noEmit -p tsconfig.app.json`.
+3. Review every changed file with `git status` and `git diff`; leave out unrelated or unintended changes.
+4. Summarize what was done, the files changed, the build/test results and any remaining issues, then ask
+   Amira for explicit approval before committing and pushing.
+5. Never commit or push without her approval. If she approves: stage only the relevant files, use a
+   meaningful commit message, `git push origin main`, verify it and report the commit hash.
+
+Never use `git push --force`, reset or discard existing work, change remotes or switch branches
+without asking. Keep unrelated features in separate commits, and do not ask to push while a build or
+test is failing.
