@@ -32,7 +32,7 @@ export class CarbonCalculatorComponent {
   private readonly fb = inject(FormBuilder);
   private readonly carbonEstimateService = inject(CarbonEstimateService);
 
-  registerRoute = FUTURE_ROUTES.register;
+  signInRoute = FUTURE_ROUTES.signIn;
   fuelTypes: readonly FuelType[] = ['diesel', 'gasoline'];
   title: HeadingKeys = {
     before: 'calculator.titleBefore',

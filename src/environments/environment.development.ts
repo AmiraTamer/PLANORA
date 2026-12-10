@@ -1,7 +1,7 @@
 // Development environment (used by `ng serve` / development builds).
-// PLACEHOLDER: point this at the local/dev backend once it is available.
+// Dev backend (GitHub Codespaces, port 3000). `/api` is part of the base URL.
 // Services build request URLs as `environment.baseUrl + '/path'`.
 export const environment = {
   production: false,
-  baseUrl: 'http://localhost:3000/api',
+  baseUrl: 'https://fuzzy-goldfish-4jg57pw767jqfjjpx-3000.app.github.dev/api',
 };

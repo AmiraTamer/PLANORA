@@ -25,9 +25,10 @@ export const LANDING_NAV_LINKS: readonly NavLink[] = [
 ];
 
 /**
- * Routes of pages that are not built yet (auth, legal).
- * They currently fall back to the landing page via the `**` route.
- * TODO: point to the real routes when those pages are implemented.
+ * Routes used by landing-page links.
+ * signIn / register are real pages (app.routes.ts). The legal pages are not built yet
+ * and fall back to the landing page via the `**` route.
+ * TODO: add the legal pages.
  */
 export const FUTURE_ROUTES = {
   signIn: '/sign-in',

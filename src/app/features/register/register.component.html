@@ -1,0 +1,172 @@
+<p class="eyebrow text-caption" data-i18n>{{ 'auth.eyebrow' | t }}</p>
+<h1 class="mt-1 text-[1.75rem] leading-9 font-bold text-ink" data-i18n>
+  {{ 'auth.register.title' | t }}
+</h1>
+<p class="mt-1 text-label text-ink-muted" data-i18n>{{ 'auth.register.subtitle' | t }}</p>
+
+<form [formGroup]="registerForm" (ngSubmit)="submitForm()" class="mt-6 space-y-4" novalidate>
+  <!-- Full name -->
+  <div>
+    <label for="fullName" class="field-label">
+      <span data-i18n>{{ 'auth.fields.fullName' | t }}</span>
+      <span class="text-danger" aria-hidden="true"> *</span>
+    </label>
+    <input
+      formControlName="fullName"
+      id="fullName"
+      type="text"
+      autocomplete="name"
+      class="field-input"
+      [placeholder]="'auth.fields.fullNamePlaceholder' | t"
+      [attr.aria-invalid]="
+        registerForm.get('fullName')?.invalid && registerForm.get('fullName')?.touched
+      "
+    />
+    @if (
+      registerForm.get('fullName')?.invalid &&
+      (registerForm.get('fullName')?.dirty || registerForm.get('fullName')?.touched)
+    ) {
+      @if (registerForm.get('fullName')?.hasError('required')) {
+        <p class="field-error" role="alert" data-i18n>{{ 'common.required' | t }}</p>
+      } @else if (registerForm.get('fullName')?.hasError('maxlength')) {
+        <p class="field-error" role="alert" data-i18n>{{ 'auth.errors.tooLong' | t }}</p>
+      }
+    }
+  </div>
+
+  <!-- Email -->
+  <div>
+    <label for="email" class="field-label">
+      <span data-i18n>{{ 'auth.fields.email' | t }}</span>
+      <span class="text-danger" aria-hidden="true"> *</span>
+    </label>
+    <input
+      formControlName="email"
+      id="email"
+      type="email"
+      autocomplete="email"
+      class="field-input"
+      [placeholder]="'auth.fields.emailPlaceholder' | t"
+      [attr.aria-invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched"
+    />
+    @if (
+      registerForm.get('email')?.invalid &&
+      (registerForm.get('email')?.dirty || registerForm.get('email')?.touched)
+    ) {
+      @if (registerForm.get('email')?.hasError('required')) {
+        <p class="field-error" role="alert" data-i18n>{{ 'common.required' | t }}</p>
+      } @else if (registerForm.get('email')?.hasError('email')) {
+        <p class="field-error" role="alert" data-i18n>{{ 'auth.errors.invalidEmail' | t }}</p>
+      }
+    }
+  </div>
+
+  <!-- Company name -->
+  <div>
+    <label for="companyName" class="field-label">
+      <span data-i18n>{{ 'auth.fields.companyName' | t }}</span>
+      <span class="text-danger" aria-hidden="true"> *</span>
+    </label>
+    <input
+      formControlName="companyName"
+      id="companyName"
+      type="text"
+      autocomplete="organization"
+      class="field-input"
+      [placeholder]="'auth.fields.companyNamePlaceholder' | t"
+      [attr.aria-invalid]="
+        registerForm.get('companyName')?.invalid && registerForm.get('companyName')?.touched
+      "
+    />
+    @if (
+      registerForm.get('companyName')?.invalid &&
+      (registerForm.get('companyName')?.dirty || registerForm.get('companyName')?.touched)
+    ) {
+      @if (registerForm.get('companyName')?.hasError('required')) {
+        <p class="field-error" role="alert" data-i18n>{{ 'common.required' | t }}</p>
+      } @else if (registerForm.get('companyName')?.hasError('maxlength')) {
+        <p class="field-error" role="alert" data-i18n>{{ 'auth.errors.tooLong' | t }}</p>
+      }
+    }
+  </div>
+
+  <!-- Terms -->
+  <div>
+    <label class="flex cursor-pointer items-start gap-2 text-caption text-ink-muted">
+      <input
+        formControlName="acceptTerms"
+        type="checkbox"
+        class="mt-0.5 size-4 shrink-0 rounded-sm border-line accent-brand-blue"
+      />
+      <span>
+        <span data-i18n>{{ 'auth.register.termsBefore' | t }}</span>
+        <a
+          [routerLink]="termsRoute"
+          class="font-medium text-brand-blue hover:underline dark:text-highlight"
+          data-i18n
+          >{{ 'auth.register.terms' | t }}</a
+        >
+        <span data-i18n>{{ 'auth.register.termsAnd' | t }}</span>
+        <a
+          [routerLink]="privacyRoute"
+          class="font-medium text-brand-blue hover:underline dark:text-highlight"
+          data-i18n
+          >{{ 'auth.register.privacy' | t }}</a
+        >
+        <span class="text-danger" aria-hidden="true"> *</span>
+      </span>
+    </label>
+    @if (registerForm.get('acceptTerms')?.invalid && registerForm.get('acceptTerms')?.touched) {
+      <p class="field-error" role="alert" data-i18n>{{ 'auth.errors.acceptTerms' | t }}</p>
+    }
+  </div>
+
+  @if (errorKey()) {
+    <p
+      class="flex items-center gap-2 rounded-base bg-danger-tint px-3 py-2 text-caption text-danger"
+      role="alert"
+    >
+      <fa-icon icon="circle-exclamation" />
+      <span data-i18n>{{ errorKey() | t }}</span>
+    </p>
+    @if (errorKey() === 'auth.errors.notVerified') {
+      <button
+        type="button"
+        class="btn btn-outline w-full py-3"
+        [disabled]="isLoading()"
+        (click)="resendCode()"
+        data-i18n
+      >
+        {{ 'auth.register.sendNewCode' | t }}
+      </button>
+    }
+  }
+
+  <button type="submit" class="btn btn-primary w-full py-3" [disabled]="isLoading()">
+    @if (isLoading()) {
+      <fa-icon icon="spinner" animation="spin" />
+      <span data-i18n>{{ 'auth.sending' | t }}</span>
+    } @else {
+      <span data-i18n>{{ 'auth.register.submit' | t }}</span>
+    }
+  </button>
+</form>
+
+<p class="mt-6 text-center text-caption text-ink-muted">
+  <span data-i18n>{{ 'auth.register.haveAccount' | t }}</span>
+  <a
+    routerLink="/sign-in"
+    class="ms-1 font-semibold text-brand-blue hover:underline dark:text-highlight"
+    data-i18n
+    >{{ 'auth.register.signIn' | t }}</a
+  >
+</p>
+<p class="mt-3 text-center">
+  <a
+    routerLink="/"
+    class="inline-flex items-center gap-1.5 text-caption font-medium text-brand-blue hover:underline dark:text-highlight"
+  >
+    <app-svg-icon name="arrow-right" [size]="14" class="-scale-x-100 rtl:scale-x-100" />
+    <span data-i18n>{{ 'auth.backToWebsite' | t }}</span>
+  </a>
+</p>

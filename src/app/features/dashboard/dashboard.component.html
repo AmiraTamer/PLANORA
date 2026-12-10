@@ -1,0 +1,19 @@
+<main id="main-content" class="flex min-h-dvh items-center justify-center bg-canvas px-6">
+  <div class="card w-full max-w-md p-8 text-center">
+    <p class="eyebrow text-caption" data-i18n>{{ 'auth.dashboard.eyebrow' | t }}</p>
+    <h1 class="mt-2 text-title font-bold text-ink">
+      <span data-i18n>{{ 'auth.dashboard.welcome' | t }}</span>
+      {{ authService.currentUser()?.fullName }}
+    </h1>
+    <p class="mt-2 text-body text-ink-muted">
+      <span data-i18n>{{ 'auth.dashboard.role' | t }}</span>
+      <span class="ms-1 font-semibold text-ink" dir="ltr">{{
+        authService.currentUser()?.role
+      }}</span>
+    </p>
+    <p class="mt-4 text-caption text-ink-muted" data-i18n>{{ 'auth.dashboard.placeholder' | t }}</p>
+    <button type="button" class="btn btn-outline mt-6" (click)="signOut()" data-i18n>
+      {{ 'auth.dashboard.signOut' | t }}
+    </button>
+  </div>
+</main>

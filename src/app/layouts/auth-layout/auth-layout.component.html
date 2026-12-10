@@ -1,0 +1,86 @@
+<div class="flex min-h-dvh bg-surface">
+  <!-- Brand panel (desktop only) -->
+  <aside
+    class="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-linear-to-br from-brand-navy to-brand-blue p-10 text-white lg:flex"
+  >
+    <a routerLink="/" class="w-fit rounded-base" [attr.aria-label]="'common.brandAria' | t">
+      <img
+        src="assets/images/planora-logo.png"
+        alt=""
+        width="160"
+        height="55"
+        class="h-11 w-auto rounded-base bg-white px-2 py-1"
+      />
+    </a>
+
+    <div class="relative z-10 max-w-xl">
+      <p class="text-caption font-semibold tracking-[0.1em] text-brand-ice uppercase" data-i18n>
+        {{ 'auth.panel.eyebrow' | t }}
+      </p>
+      <h2 class="mt-3 text-[1.75rem] leading-9 font-bold" data-i18n>
+        {{ 'auth.panel.title' | t }}
+      </h2>
+      <p class="mt-4 max-w-md text-body text-white/75" data-i18n>{{ 'auth.panel.text' | t }}</p>
+    </div>
+
+    <p class="relative z-10 text-caption text-white/70" data-i18n>{{ 'auth.panel.footer' | t }}</p>
+
+    <!-- Decorative rings (bottom end corner) -->
+    <span
+      aria-hidden="true"
+      class="pointer-events-none absolute -end-40 -bottom-40 size-[28rem] rounded-full border border-white/10"
+    ></span>
+    <span
+      aria-hidden="true"
+      class="pointer-events-none absolute -end-24 -bottom-24 size-80 rounded-full border border-white/10"
+    ></span>
+  </aside>
+
+  <!-- Form panel -->
+  <main id="main-content" class="relative flex w-full flex-col lg:w-1/2">
+    <div class="flex items-center justify-between gap-3 p-6">
+      <!-- Logo on small screens (the brand panel is hidden there) -->
+      <a
+        routerLink="/"
+        class="rounded-base lg:invisible"
+        [attr.aria-label]="'common.brandAria' | t"
+      >
+        <img
+          src="assets/images/planora-logo.png"
+          alt=""
+          width="160"
+          height="55"
+          class="h-9 w-auto dark:brightness-0 dark:invert"
+        />
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-caption font-medium text-ink-muted transition-colors hover:bg-canvas hover:text-ink"
+          [attr.aria-label]="'nav.switchLanguage' | t"
+          (click)="languageService.toggle()"
+        >
+          <app-svg-icon name="language" [size]="14" />
+          <span data-i18n>{{ 'nav.otherLanguage' | t }}</span>
+        </button>
+        <button
+          type="button"
+          class="inline-flex size-8 items-center justify-center rounded-full border border-line text-ink-muted transition-colors hover:bg-canvas hover:text-ink"
+          [attr.aria-label]="'nav.toggleTheme' | t"
+          [attr.aria-pressed]="themeService.isDark()"
+          (click)="themeService.toggle()"
+        >
+          <app-svg-icon name="theme-moon" [size]="14" class="dark:hidden" />
+          <fa-icon icon="sun" class="hidden text-xs dark:inline" />
+        </button>
+      </div>
+    </div>
+
+    <div class="flex flex-1 items-center justify-center px-6 pb-12">
+      <div class="w-full max-w-[440px]">
+        <router-outlet />
+      </div>
+    </div>
+  </main>
+</div>
